@@ -73,7 +73,7 @@ foreach ($benchmark->run() as $result) {
 ### Reading the figures
 
 - **Time** only counts what happens inside the callable; the loop around it is not measured.
-- **Memory** is the highest amount of memory a single call needed on top of what was already allocated when it started. It is the maximum over the iterations, not a sum or an average.
+- **Memory** is the highest amount of memory a single call needed on top of what was already allocated when it started. It is the maximum over the iterations, not a sum or an average. Measuring it resets the memory peak of the process: `memory_get_peak_usage()` no longer covers what came before the benchmark.
 - Timings vary with the machine load, OPcache and the JIT: compare results obtained in the same run, and raise `iterations` for short pieces of code.
 
 ## Development
